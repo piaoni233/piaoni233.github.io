@@ -3,69 +3,1388 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ymyh233 · Natsume</title>
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Natsume · ymyh 的个人项目主页：游戏、工具与开源、参赛作品、创作。">
+<title>Natsume · ymyh</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-         background: #0f1020; color: #e8e8f0; line-height: 1.6; padding: 24px 16px 48px; }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  header { text-align: center; padding: 48px 0 32px; }
-  header h1 { font-size: 28px; letter-spacing: 1px; }
-  header p { color: #9a9ab0; margin-top: 8px; font-size: 15px; }
-  .grid { display: grid; gap: 16px; }
-  .card { display: block; background: #1a1b30; border: 1px solid #2a2b45;
-          border-radius: 14px; padding: 20px; text-decoration: none; color: inherit; }
-  .card:hover { border-color: #7c6cff; }
-  .card h2 { font-size: 18px; }
-  .card h2 .tag { font-size: 12px; color: #8f7bff; border: 1px solid #8f7bff;
-                  border-radius: 20px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; }
-  .card h2 .tag.doing { color: #f5b942; border-color: #f5b942; }
-  .card p { color: #b9b9cc; font-size: 14px; margin-top: 6px; }
-  .card .links { margin-top: 10px; font-size: 13px; color: #8f7bff; }
-  .card .links a { margin-right: 14px; color: #8f7bff; text-decoration: none; }
-  footer { text-align: center; margin-top: 36px; color: #9a9ab0; font-size: 14px; }
-  footer a { color: #b9b9cc; margin: 0 10px; text-decoration: none; }
-  footer a:hover { color: #fff; }
+  :root {
+    --bg: #0f1020;
+    --bg-elevated: #17182d;
+    --card-bg: #1a1b30;
+    --card-bg-hover: #1f2039;
+    --border: #2a2b45;
+    --border-soft: rgba(143, 123, 255, 0.22);
+    --text: #e8e8f0;
+    --text-secondary: #b9b9cc;
+    --text-muted: #9a9ab0;
+    --accent: #7c6cff;
+    --accent-light: #9e8fff;
+    --accent-glow: rgba(124, 108, 255, 0.22);
+    --doing: #f5b942;
+    --doing-bg: rgba(245, 185, 66, 0.12);
+    --doing-border: rgba(245, 185, 66, 0.45);
+    --live: #4ade80;
+    --live-bg: rgba(74, 222, 128, 0.12);
+    --live-border: rgba(74, 222, 128, 0.45);
+    --blue: #60a5fa;
+    --blue-bg: rgba(96, 165, 250, 0.12);
+    --blue-border: rgba(96, 165, 250, 0.45);
+    --chip-bg: rgba(255, 255, 255, 0.045);
+    --chip-border: rgba(255, 255, 255, 0.1);
+    --topbar-bg: rgba(15, 16, 32, 0.86);
+    --modal-bg: rgba(5, 6, 16, 0.72);
+    --star-opacity: 1;
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f7f4ec;
+    --bg-elevated: #fffdf6;
+    --card-bg: #ffffff;
+    --card-bg-hover: #fdfbf4;
+    --border: #e2ddd0;
+    --border-soft: rgba(106, 90, 224, 0.25);
+    --text: #1c1c22;
+    --text-secondary: #4a4a55;
+    --text-muted: #6f6f7c;
+    --accent: #6a5ae0;
+    --accent-light: #6a5ae0;
+    --accent-glow: rgba(106, 90, 224, 0.14);
+    --doing: #b07800;
+    --doing-bg: rgba(245, 185, 66, 0.16);
+    --doing-border: rgba(176, 120, 0, 0.5);
+    --live: #15803d;
+    --live-bg: rgba(74, 222, 128, 0.16);
+    --live-border: rgba(21, 128, 61, 0.5);
+    --blue: #1d4ed8;
+    --blue-bg: rgba(96, 165, 250, 0.16);
+    --blue-border: rgba(29, 78, 216, 0.5);
+    --chip-bg: rgba(0, 0, 0, 0.035);
+    --chip-border: rgba(0, 0, 0, 0.09);
+    --topbar-bg: rgba(247, 244, 236, 0.88);
+    --modal-bg: rgba(28, 28, 34, 0.55);
+    --star-opacity: 0.12;
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(640px 320px at 50% -60px, rgba(124, 108, 255, 0.2), transparent 70%),
+      radial-gradient(420px 260px at 85% 180px, rgba(96, 165, 250, 0.08), transparent 72%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    line-height: 1.65;
+    padding: 0 16px 56px;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 18px 2px 14px;
+  }
+
+  .brand {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand span {
+    color: var(--accent-light);
+  }
+
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .topnav a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .topnav a:hover {
+    color: var(--text);
+    background: var(--chip-bg);
+  }
+
+  .theme-btn {
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 13px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .theme-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 44px 24px 34px;
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(124, 108, 255, 0.16) 0%, rgba(26, 27, 48, 0.92) 48%, rgba(20, 21, 40, 0.96) 100%);
+    border: 1px solid rgba(143, 123, 255, 0.28);
+    box-shadow: 0 12px 32px rgba(5, 6, 16, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+  }
+
+  :root[data-theme="light"] .hero {
+    background: linear-gradient(155deg, rgba(106, 90, 224, 0.12) 0%, rgba(255, 253, 246, 0.95) 52%, rgba(247, 244, 236, 0.98) 100%);
+    border-color: rgba(106, 90, 224, 0.3);
+    box-shadow: 0 10px 28px rgba(28, 28, 34, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .hero .stars {
+    position: absolute;
+    inset: 0;
+    opacity: var(--star-opacity);
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 28% 68%, #cdd6ff, transparent),
+      radial-gradient(1.5px 1.5px at 44% 14%, #fff, transparent),
+      radial-gradient(1px 1px at 61% 42%, #fff, transparent),
+      radial-gradient(2px 2px at 73% 18%, #ffe9a8, transparent),
+      radial-gradient(1px 1px at 84% 58%, #cdd6ff, transparent),
+      radial-gradient(1.5px 1.5px at 92% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 8% 78%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 36% 86%, #fff, transparent),
+      radial-gradient(1px 1px at 55% 78%, #cdd6ff, transparent),
+      radial-gradient(1.5px 1.5px at 68% 88%, #fff, transparent),
+      radial-gradient(1px 1px at 95% 82%, #fff, transparent);
+  }
+
+  .hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    color: var(--accent-light);
+    background: rgba(124, 108, 255, 0.14);
+    border: 1px solid rgba(143, 123, 255, 0.32);
+    border-radius: 999px;
+    padding: 3px 12px;
+    margin-bottom: 14px;
+  }
+
+  .hero-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    box-shadow: 0 0 8px var(--accent-light);
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.25;
+    color: #ffffff;
+  }
+
+  :root[data-theme="light"] .hero h1 {
+    color: var(--text);
+  }
+
+  .hero-bio {
+    max-width: 560px;
+    margin: 14px auto 0;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* 11-level evolution chain */
+  .evo {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 22px;
+    min-height: 30px;
+  }
+
+  .evo i {
+    display: block;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .evo i:nth-child(1) { width: 6px; height: 6px; background: #8a7f70; }
+  .evo i:nth-child(2) { width: 8px; height: 8px; background: #9a8a72; }
+  .evo i:nth-child(3) { width: 10px; height: 10px; background: #b09a78; }
+  .evo i:nth-child(4) { width: 12px; height: 12px; background: #c9a86a; }
+  .evo i:nth-child(5) { width: 14px; height: 14px; background: #d8b25e; }
+  .evo i:nth-child(6) { width: 16px; height: 16px; background: #e8c25e; }
+  .evo i:nth-child(7) { width: 18px; height: 18px; background: #f5b942; }
+  .evo i:nth-child(8) { width: 20px; height: 20px; background: #e08a5a; }
+  .evo i:nth-child(9) { width: 22px; height: 22px; background: #b06ac9; }
+  .evo i:nth-child(10) { width: 24px; height: 24px; background: #7c6cff; box-shadow: 0 0 8px rgba(124, 108, 255, 0.4); }
+  .evo i:nth-child(11) { width: 26px; height: 26px; background: #05060f; border: 2px solid #9e8fff; box-shadow: 0 0 12px rgba(158, 143, 255, 0.6), 0 0 24px rgba(124, 108, 255, 0.22); }
+
+  .evo-caption {
+    margin-top: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+  }
+
+  /* Now strip */
+  .now-strip {
+    margin-top: 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--doing);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .now-strip strong {
+    color: var(--doing);
+    font-weight: 600;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+
+  .now-strip b {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Filter bar (sticky) */
+  .filterbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    padding: 10px 12px;
+    background: var(--topbar-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    font: inherit;
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 5px 13px;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .tab:hover {
+    color: var(--text);
+    background: var(--chip-bg);
+  }
+
+  .tab[aria-pressed="true"] {
+    color: #ffffff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  :root[data-theme="light"] .tab[aria-pressed="true"] {
+    color: #ffffff;
+  }
+
+  .search {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .search input {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    outline: none;
+    transition: border-color 0.18s ease;
+  }
+
+  .search input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search input:focus {
+    border-color: var(--accent);
+  }
+
+  /* Sections */
+  .section {
+    margin-top: 40px;
+    scroll-margin-top: 84px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-bar {
+    width: 4px;
+    height: 18px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--accent-light), var(--accent));
+    flex-shrink: 0;
+  }
+
+  .section-head h2 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: var(--text);
+  }
+
+  .section-head .count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* Cards */
+  .grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    color: inherit;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    min-width: 0;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    background: var(--card-bg-hover);
+    border-color: rgba(143, 123, 255, 0.55);
+    box-shadow: 0 10px 24px rgba(5, 6, 18, 0.32);
+  }
+
+  /* Game cards: thick pixel-style border (the only pixel touch besides badges) */
+  .card.game {
+    border: 3px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.28);
+  }
+  :root[data-theme="light"] .card.game { box-shadow: 3px 3px 0 rgba(28, 28, 34, 0.08); }
+
+  .card.game:hover {
+    border-color: var(--accent);
+    box-shadow: 3px 3px 0 rgba(124, 108, 255, 0.28);
+  }
+
+  .card.featured {
+    border-color: rgba(143, 123, 255, 0.4);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--text);
+    overflow-wrap: break-word;
+  }
+
+  /* Pixel-style status badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    border: 2px solid;
+    border-radius: 4px;
+    padding: 2px 9px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.28);
+  }
+
+  .badge-live {
+    color: var(--live);
+    background: var(--live-bg);
+    border-color: var(--live-border);
+  }
+
+  .badge-amber {
+    color: var(--doing);
+    background: var(--doing-bg);
+    border-color: var(--doing-border);
+  }
+
+  .badge-blue {
+    color: var(--blue);
+    background: var(--blue-bg);
+    border-color: var(--blue-border);
+  }
+
+  .card-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 8px;
+    line-height: 1.7;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    list-style: none;
+  }
+
+  .chip {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--chip-border);
+  }
+
+  .links a,
+  .links button {
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-light);
+    background: rgba(124, 108, 255, 0.1);
+    border: 1px solid rgba(124, 108, 255, 0.26);
+    border-radius: 999px;
+    padding: 5px 13px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .links a:hover,
+  .links button:hover,
+  .links a:focus-visible,
+  .links button:focus-visible {
+    background: rgba(124, 108, 255, 0.2);
+    border-color: rgba(158, 143, 255, 0.7);
+    color: var(--text);
+    outline: none;
+  }
+
+  .links a.stars-badge {
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .links a.stars-badge img {
+    display: block;
+    height: 20px;
+  }
+
+  /* kddb mine preview: a quiet one-row strip of ore cells (pure CSS, no image) */
+  .mine-preview {
+    --m1: #5a4a38; --m2: #66543f; --m3: #4d3f31;
+    display: grid;
+    grid-template-columns: repeat(15, 9px);
+    gap: 3px;
+    justify-content: start;
+    margin-bottom: 14px;
+    opacity: 0.8;
+  }
+
+  :root[data-theme="light"] .mine-preview {
+    --m1: #cdbfa8; --m2: #d6c9b3; --m3: #c3b49b;
+    opacity: 0.9;
+  }
+
+  .mine-preview i {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: var(--m1);
+  }
+
+  .mine-preview i:nth-child(3n) { background: var(--m2); }
+  .mine-preview i:nth-child(4n) { background: var(--m3); }
+  .mine-preview i.ore-green { background: #4f9a6a; }
+  .mine-preview i.ore-gold { background: #c79a45; }
+  .mine-preview i.ore-diamond { background: #5aa9a6; }
+
+  .play-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 11px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: filter 0.18s ease, transform 0.18s ease;
+  }
+
+  .play-btn:hover,
+  .play-btn:focus-visible {
+    filter: brightness(1.08);
+    outline: none;
+  }
+
+  .play-btn:active {
+    transform: translateY(1px);
+  }
+
+  /* Details expand */
+  details {
+    margin-top: 14px;
+    border-top: 1px solid var(--chip-border);
+    padding-top: 12px;
+  }
+
+  details summary {
+    font-size: 13px;
+    color: var(--accent-light);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details summary::before {
+    content: "+ ";
+    font-weight: 700;
+  }
+
+  details[open ] summary::before {
+    content: "− ";
+  }
+
+  details p {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  /* Empty state */
+  .empty {
+    display: none;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 36px 16px;
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    margin-top: 34px;
+  }
+
+  .empty.show {
+    display: block;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 44px;
+    padding-top: 24px;
+    border-top: 1px solid var(--chip-border);
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    font-size: 14px;
+  }
+
+  .footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .footer-links a:hover,
+  .footer-links a:focus-visible {
+    color: var(--text);
+    background: var(--chip-bg);
+    outline: none;
+  }
+
+  .footer-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Back to top */
+  .to-top {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 30;
+    display: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: 9px 16px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(5, 6, 16, 0.4);
+  }
+
+  .to-top.show {
+    display: block;
+  }
+
+  /* Modals */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: var(--modal-bg);
+  }
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal-box {
+    width: min(920px, 100%);
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  .modal-box.small {
+    width: min(360px, 100%);
+    text-align: center;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-head h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .modal-head .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .modal-btn {
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--accent-light);
+    background: rgba(124, 108, 255, 0.1);
+    border: 1px solid rgba(124, 108, 255, 0.26);
+    border-radius: 999px;
+    padding: 4px 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .modal-btn:hover {
+    background: rgba(124, 108, 255, 0.24);
+    color: var(--text);
+  }
+
+  .modal-body {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .modal-body iframe {
+    display: block;
+    width: 100%;
+    height: min(68vh, 640px);
+    border: none;
+    background: #0f1020;
+  }
+
+  .qr-body {
+    padding: 22px 22px 26px;
+  }
+
+  .qr-body img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 8px;
+  }
+
+  .qr-body p {
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+
+  .qr-body .modal-btn {
+    margin-top: 14px;
+  }
+
+  /* Responsive */
+  @media (max-width: 540px) {
+    body {
+      padding: 0 12px 44px;
+    }
+
+    .hero {
+      padding: 30px 16px 26px;
+      border-radius: 16px;
+    }
+
+    .hero h1 {
+      font-size: 25px;
+    }
+
+    .hero-bio {
+      font-size: 14px;
+    }
+
+    .evo {
+      gap: 5px;
+    }
+
+    .card {
+      padding: 18px 16px;
+      border-radius: 14px;
+    }
+
+    .card-title {
+      font-size: 16px;
+    }
+
+    .filterbar {
+      top: 0;
+      padding: 8px 10px;
+    }
+
+    .modal-body iframe {
+      height: 62vh;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .card,
+    .tab,
+    .links a,
+    .links button,
+    .theme-btn,
+    .topnav a,
+    .footer-links a,
+    .play-btn {
+      transition: none;
+    }
+
+    .card:hover {
+      transform: none;
+    }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Natsume · 愿梦远航</h1>
-    <p>独立开发者，做小游戏和小工具。</p>
+  <header class="topbar">
+    <a class="brand" href="#">Natsume · <span>ymyh</span></a>
+    <nav class="topnav" aria-label="分组导航">
+      <a href="#group-game">游戏</a>
+      <a href="#group-tool">工具与开源</a>
+      <a href="#group-contest">参赛作品</a>
+      <a href="#group-create">创作</a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">浅色</button>
+    </nav>
   </header>
 
-  <div class="grid">
-    <div class="card">
-      <h2>知乎回答数据复盘助手 <span class="tag">知乎黑客松 S3 参赛作品</span></h2>
-      <p>粘贴知乎回答数据，生成复盘报告、诊断和改进建议。</p>
-      <div class="links"><a href="https://ymyh233.me/zhihu-answer-review-assistant/">在线体验 ↗</a><a href="https://github.com/piaoni233/zhihu-answer-review-assistant">GitHub ↗</a></div>
-    </div>
+  <header class="hero">
+    <div class="stars" aria-hidden="true"></div>
+    <div class="hero-badge">ymyh233.me</div>
+    <h1>Natsume · ymyh</h1>
+    <p class="hero-bio">独立开发者，一边做小游戏，一边写顺手的小工具。参加过华为开发者大赛、知乎黑客松 S3，下一站是 Codegeist 2026。</p>
+    <div class="evo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="evo-caption">从宇宙尘埃，到奇点黑洞</p>
+  </header>
 
-    <a class="card" href="https://www.taptap.cn/app/1092708">
-      <h2>引力星核 <span class="tag">已上线 TapTap</span></h2>
-      <p>引力合成小游戏：11 级天体演化链，从宇宙尘埃一路合成到奇点黑洞。</p>
-      <div class="links"><span>TapTap ↗</span></div>
-    </a>
-
-    <div class="card">
-      <h2>小红书 Skill：笔记评论反馈闭环 / 笔记复盘 <span class="tag">华为开发者大赛作品</span></h2>
-      <p>把小红书笔记评论变成改稿清单，把发过的数据变成下一篇的复盘。</p>
-      <div class="links"><a href="https://skills.huaweicloud.com/community">华为云市场 ↗</a><a href="https://www.xiaohongshu.com/explore/6b0413fc000000002b012617">介绍笔记 ① ↗</a><a href="https://www.xiaohongshu.com/explore/6b04454b000000002b027215">介绍笔记 ② ↗</a></div>
-    </div>
-
-    <div class="card">
-      <h2>Codegeist 2026 <span class="tag doing">进行中 · 12 月 8 日开工</span></h2>
-      <p>Jira Risk &amp; Context Radar：给 Jira 做的风险与上下文雷达。</p>
-    </div>
+  <div class="now-strip" role="note">
+    <strong>近期进行中</strong>
+    华为决赛名单 <b>12 月 7 日</b> · PAYATHON 提交截止 <b>12 月 9 日</b> · 知乎决赛 <b>12 月 19 日</b> · Codegeist 截止 <b>12 月 22 日</b>
   </div>
 
+  <div class="filterbar" role="search">
+    <div class="tabs" role="group" aria-label="按类型筛选">
+      <button class="tab" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="tab" type="button" data-filter="game" aria-pressed="false">游戏</button>
+      <button class="tab" type="button" data-filter="tool" aria-pressed="false">工具与开源</button>
+      <button class="tab" type="button" data-filter="contest" aria-pressed="false">参赛作品</button>
+      <button class="tab" type="button" data-filter="create" aria-pressed="false">创作</button>
+    </div>
+    <label class="search">
+      <span class="hidden">关键词过滤</span>
+      <input id="search-input" type="search" placeholder="输入关键词过滤…" autocomplete="off">
+    </label>
+  </div>
+
+  <main>
+    <section class="section" id="group-game" data-group="game" aria-labelledby="game-heading">
+      <div class="section-head">
+        <span class="section-bar" aria-hidden="true"></span>
+        <h2 id="game-heading">游戏</h2>
+        <span class="count">2 个</span>
+      </div>
+      <div class="grid">
+        <article class="card game featured reveal" data-category="game">
+          <div class="mine-preview" aria-hidden="true">
+            <i></i><i></i><i class="ore-green"></i><i></i><i></i>
+            <i></i><i class="ore-gold"></i><i></i><i></i><i class="ore-diamond"></i>
+            <i></i><i></i><i></i><i class="ore-green"></i><i></i>
+          </div>
+          <div class="card-head">
+            <h3 class="card-title">矿洞夺宝</h3>
+            <span class="badge badge-amber">部署中</span>
+          </div>
+          <p class="card-desc">Minecraft 风格多人挖宝：游客模式进大厅就开挖，机器人陪玩，分数进排行榜，不用红包结算。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">游客模式</li>
+            <li class="chip">机器人陪玩</li>
+            <li class="chip">20 次镐子</li>
+          </ul>
+          <div class="links">
+            <a href="https://ymyh233.me/kddb/" target="_blank" rel="noopener noreferrer">在线体验 ↗</a>
+            <a href="https://github.com/LeUKi/kddb" target="_blank" rel="noopener noreferrer">源码：LeUKi/kddb ↗</a>
+            <a class="stars-badge" href="https://github.com/LeUKi/kddb" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/LeUKi/kddb?style=flat-square" alt="GitHub stars" loading="lazy"></a>
+          </div>
+          <button class="play-btn" type="button" id="kddb-play">▶ 点击试玩</button>
+          <details>
+            <summary>玩法说明</summary>
+            <p>进大厅输个昵称就能玩，每人 20 次镐子，挖格子按矿石计分；挖到绿宝石、钻石、金苹果加分，TNT 和末影水晶扣分。分数只记在排行榜上，不结算红包。</p>
+          </details>
+        </article>
+
+        <article class="card game reveal" data-category="game">
+          <div class="card-head">
+            <h3 class="card-title">引力星核</h3>
+            <span class="badge badge-live">已上线</span>
+          </div>
+          <p class="card-desc">引力合成小游戏：11 级天体演化链，从宇宙尘埃一路合成到奇点黑洞。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">2026-11-25 上线 TapTap</li>
+            <li class="chip">11 级天体演化链</li>
+            <li class="chip">经典 / 每日 / 禅 / 限时 / 黑洞 5 种模式</li>
+            <li class="chip">v5 已上线</li>
+          </ul>
+          <div class="links">
+            <a href="https://www.taptap.cn/app/1092708" target="_blank" rel="noopener noreferrer">TapTap ↗</a>
+            <button type="button" id="qr-open">扫码去 TapTap</button>
+          </div>
+          <details>
+            <summary>更多玩法</summary>
+            <p>经典模式合成升级，每日模式每天一局，禅模式慢慢玩，限时模式拼手速，黑洞模式高难度挑战。另有签到兑换码与成就、排行榜。</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="group-tool" data-group="tool" aria-labelledby="tool-heading">
+      <div class="section-head">
+        <span class="section-bar" aria-hidden="true"></span>
+        <h2 id="tool-heading">工具与开源</h2>
+        <span class="count">4 个</span>
+      </div>
+      <div class="grid">
+        <article class="card reveal" data-category="tool">
+          <div class="card-head">
+            <h3 class="card-title">知乎回答数据复盘助手</h3>
+            <span class="badge badge-live">已上线</span>
+          </div>
+          <p class="card-desc">粘贴知乎回答数据，生成复盘报告、诊断和改进建议。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">72/72 测试通过</li>
+            <li class="chip">知乎黑客松 S3 参赛作品</li>
+            <li class="chip">GitHub Pages + Netlify 双部署</li>
+          </ul>
+          <div class="links">
+            <a href="https://ymyh233.me/zhihu-answer-review-assistant/" target="_blank" rel="noopener noreferrer">在线体验 ↗</a>
+            <a href="https://github.com/piaoni233/zhihu-answer-review-assistant" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="stars-badge" href="https://github.com/piaoni233/zhihu-answer-review-assistant" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/piaoni233/zhihu-answer-review-assistant?style=flat-square" alt="GitHub stars" loading="lazy"></a>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="tool">
+          <div class="card-head">
+            <h3 class="card-title">redeem-code-kit</h3>
+            <span class="badge badge-live">已上线</span>
+          </div>
+          <p class="card-desc">零依赖兑换码工具包：生成、校验、兑换策略引擎，给独立游戏用。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">67/67 测试通过</li>
+            <li class="chip">npm 0.1.0 已发布</li>
+            <li class="chip">MIT 开源</li>
+          </ul>
+          <div class="links">
+            <a href="https://www.npmjs.com/package/redeem-code-kit" target="_blank" rel="noopener noreferrer">npm ↗</a>
+            <a href="https://github.com/piaoni233/redeem-code-kit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="stars-badge" href="https://github.com/piaoni233/redeem-code-kit" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/piaoni233/redeem-code-kit?style=flat-square" alt="GitHub stars" loading="lazy"></a>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="tool">
+          <div class="card-head">
+            <h3 class="card-title">people-info-merge</h3>
+            <span class="badge badge-live">已上线</span>
+          </div>
+          <p class="card-desc">多表人员信息汇总助手：自动识别关联键，合并多来源人员表，输出汇总结果与合并日志。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">自动识别关联键</li>
+            <li class="chip">输出合并日志</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/piaoni233/people-info-merge" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="stars-badge" href="https://github.com/piaoni233/people-info-merge" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/piaoni233/people-info-merge?style=flat-square" alt="GitHub stars" loading="lazy"></a>
+          </div>
+        </article>
+
+        <article class="card reveal" data-category="tool">
+          <div class="card-head">
+            <h3 class="card-title">小红书 Skill：笔记评论反馈闭环 / 笔记复盘</h3>
+            <span class="badge badge-live">已上线</span>
+          </div>
+          <p class="card-desc">把小红书笔记评论变成改稿清单，把发过的数据变成下一篇的复盘。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">华为云市场 ID 7337（评审 90 分）</li>
+            <li class="chip">提交 ID 7416（评审 89 分）</li>
+          </ul>
+          <div class="links">
+            <a href="https://skills.huaweicloud.com/community" target="_blank" rel="noopener noreferrer">华为云市场 ↗</a>
+            <a href="https://www.xiaohongshu.com/explore/6b0413fc000000002b012617" target="_blank" rel="noopener noreferrer">介绍笔记 ① ↗</a>
+            <a href="https://www.xiaohongshu.com/explore/6b04454b000000002b027215" target="_blank" rel="noopener noreferrer">介绍笔记 ② ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="group-contest" data-group="contest" aria-labelledby="contest-heading">
+      <div class="section-head">
+        <span class="section-bar" aria-hidden="true"></span>
+        <h2 id="contest-heading">参赛作品</h2>
+        <span class="count">2 个</span>
+      </div>
+      <div class="grid">
+        <article class="card reveal" data-category="contest">
+          <div class="card-head">
+            <h3 class="card-title">爆文质检官</h3>
+            <span class="badge badge-amber">参赛中</span>
+          </div>
+          <p class="card-desc">发文前质检官：先诊断、再改写，AI 按量付费，写完再决定要不要花钱。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">12 月 9 日截止</li>
+            <li class="chip">Vibe Pay 赛道</li>
+            <li class="chip">单次改写 ¥2.90</li>
+          </ul>
+        </article>
+
+        <article class="card reveal" data-category="contest">
+          <div class="card-head">
+            <h3 class="card-title">Codegeist 2026</h3>
+            <span class="badge badge-blue">筹备中</span>
+          </div>
+          <p class="card-desc">Jira Risk &amp; Context Radar：给 Jira 做的风险与上下文雷达。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">12 月 8 日开工</li>
+            <li class="chip">12 月 22 日截止</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="group-create" data-group="create" aria-labelledby="create-heading">
+      <div class="section-head">
+        <span class="section-bar" aria-hidden="true"></span>
+        <h2 id="create-heading">创作</h2>
+        <span class="count">2 个</span>
+      </div>
+      <div class="grid">
+        <article class="card reveal" data-category="create">
+          <div class="card-head">
+            <h3 class="card-title">《天道今天更新了吗》</h3>
+            <span class="badge badge-blue">写作中</span>
+          </div>
+          <p class="card-desc">玄幻脑洞小说：沈砚手握因果差额簿，给青云宗查账、给天下讨债。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">玄幻脑洞</li>
+            <li class="chip">666 章五卷</li>
+            <li class="chip">无 CP、无女主</li>
+          </ul>
+        </article>
+
+        <article class="card reveal" data-category="create">
+          <div class="card-head">
+            <h3 class="card-title">小鱼AI雷达</h3>
+            <span class="badge badge-live">已上线</span>
+          </div>
+          <p class="card-desc">洞察 AI 动向，捕捉科技风向。</p>
+          <ul class="chips" aria-label="项目细节">
+            <li class="chip">微信公众号</li>
+            <li class="chip">AI 观察</li>
+            <li class="chip">科技风向</li>
+          </ul>
+          <div class="links">
+            <a href="https://mp.weixin.qq.com/s?__biz=MzY4ODQ5NDY0Mw==&amp;mid=2247483771&amp;idx=1&amp;sn=d54b908c7ebee6386c1adf5507160667&amp;chksm=f3e74027c490c93137f96d7034bf867198624af09a6f5c1eb86cb730604086205a3412af0c33&amp;cur_album_id=4753718438550781952&amp;scene=189#wechat_redirect" target="_blank" rel="noopener noreferrer">代表文章 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="empty" id="empty-state">没有匹配的项目，换个关键词试试。</div>
+  </main>
+
   <footer>
-    <a href="https://github.com/piaoni233">GitHub</a>
-    <a href="https://www.zhihu.com/pin/2108978153792328513">知乎</a>
-    <a href="https://www.taptap.cn/app/1092708">TapTap</a>
-    <a href="https://www.xiaohongshu.com/explore/6b0413fc000000002b012617">小红书</a>
+    <nav class="footer-links" aria-label="外部链接">
+      <a href="https://github.com/piaoni233" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.zhihu.com/pin/2108978153792328513" target="_blank" rel="noopener noreferrer">知乎</a>
+      <a href="https://www.taptap.cn/app/1092708" target="_blank" rel="noopener noreferrer">TapTap</a>
+      <a href="https://www.xiaohongshu.com/explore/6b0413fc000000002b012617" target="_blank" rel="noopener noreferrer">小红书</a>
+    </nav>
+    <p class="footer-note">Natsume · ymyh — 作品保存在自己的地方，慢慢写。</p>
   </footer>
 </div>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部">↑ 顶部</button>
+
+<div class="modal" id="kddb-modal" role="dialog" aria-modal="true" aria-labelledby="kddb-modal-title">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="kddb-modal-title">矿洞夺宝 · 试玩</h3>
+      <div class="actions">
+        <a class="modal-btn" href="https://ymyh233.me/kddb/" target="_blank" rel="noopener noreferrer">新窗口全屏 ↗</a>
+        <button class="modal-btn" type="button" id="kddb-close">关闭</button>
+      </div>
+    </div>
+    <div class="modal-body" id="kddb-frame-host"></div>
+  </div>
+</div>
+
+<div class="modal" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+  <div class="modal-box small">
+    <div class="modal-head">
+      <h3 id="qr-modal-title">引力星核 · TapTap</h3>
+      <div class="actions">
+        <button class="modal-btn" type="button" id="qr-close">关闭</button>
+      </div>
+    </div>
+    <div class="qr-body">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMYAAADGAQMAAACzVW0eAAAABlBMVEUaGzD////gj+ASAAABR0lEQVR42u1YQQ7DMAhD4wF5Ur6eJ/UBkRg2tDt10i6TD43SKVUunsEGanGztj03X28Oy+XHxGGE2cS7zf2yu/Wvm8Q2E6Mfdcaf8HwOFWzJksfaltRNxwaNQtiIysbaI+SwMZSMrBZvzLGMqWVYwZtQvrVOry2k01o0EFA3TncRybexoALE1LzjqxLT3Js2QuogDZV8AyRsGu8KkgaQGjH1KgcoW9CsGG+JBypI9mAggV8ZD5llboAEhCHjIVmnPil3tiJTJ98q/0unVR1UahboWlVYN6Osgo05dkXTO8QqvG32HgWJ2EJFp+SNlTStY3m3JaGiU5TRRXPD2VhVpfqQYoyduc4s0/1bZ13nXkjNWdWHlKXI9EjnnEVF1Mig4yE1v5Tlnh2d1gzYrVGPgVJzVpROL3hKOrWCBw+JpVNPn+9Vv9+8AZs51KBNFOetAAAAAElFTkSuQmCC" alt="引力星核 TapTap 二维码" width="200" height="200">
+      <p>扫码打开 TapTap，下载《引力星核》。</p>
+      <a class="modal-btn" href="https://www.taptap.cn/app/1092708" target="_blank" rel="noopener noreferrer">直接去 TapTap ↗</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Theme: dark default, light stored in localStorage */
+  var themeBtn = document.getElementById("theme-toggle");
+  function applyTheme(theme) {
+    if (theme === "light") {
+      root.setAttribute("data-theme", "light");
+      themeBtn.textContent = "深色";
+    } else {
+      root.removeAttribute("data-theme");
+      themeBtn.textContent = "浅色";
+    }
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem("ymyh-theme"); } catch (e) {}
+  applyTheme(savedTheme === "light" ? "light" : "dark");
+  themeBtn.addEventListener("click", function () {
+    var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem("ymyh-theme", next); } catch (e) {}
+  });
+
+  /* Filter tabs + keyword search */
+  var activeCat = "all";
+  var query = "";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".section[data-group]"));
+  var emptyState = document.getElementById("empty-state");
+  var searchInput = document.getElementById("search-input");
+
+  function applyFilter() {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var catOk = activeCat === "all" || card.getAttribute("data-category") === activeCat;
+      var textOk = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+      var show = catOk && textOk;
+      card.classList.toggle("hidden", !show);
+      if (show) visible++;
+    });
+    groups.forEach(function (group) {
+      var anyVisible = group.querySelectorAll(".card:not(.hidden)").length > 0;
+      group.classList.toggle("hidden", !anyVisible);
+    });
+    emptyState.classList.toggle("show", visible === 0);
+  }
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      activeCat = tab.getAttribute("data-filter");
+      document.querySelectorAll(".tab").forEach(function (t) {
+        t.setAttribute("aria-pressed", t === tab ? "true" : "false");
+      });
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener("input", function () {
+    query = searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* Modals */
+  var KDDB_URL = "https://ymyh233.me/kddb/";
+  var kddbModal = document.getElementById("kddb-modal");
+  var kddbHost = document.getElementById("kddb-frame-host");
+  var qrModal = document.getElementById("qr-modal");
+
+  function lockScroll(lock) {
+    document.body.style.overflow = lock ? "hidden" : "";
+  }
+
+  function openKddb() {
+    /* Narrow screens: open full game in a new tab instead of a cramped frame */
+    if (window.innerWidth <= 720) {
+      window.open(KDDB_URL, "_blank", "noopener");
+      return;
+    }
+    if (!kddbHost.querySelector("iframe")) {
+      var frame = document.createElement("iframe");
+      frame.src = KDDB_URL;
+      frame.title = "矿洞夺宝";
+      frame.setAttribute("allowfullscreen", "");
+      kddbHost.appendChild(frame);
+    }
+    kddbModal.classList.add("open");
+    lockScroll(true);
+  }
+
+  function closeKddb() {
+    /* Destroy the iframe on close so the game stops and frees memory */
+    kddbHost.innerHTML = "";
+    kddbModal.classList.remove("open");
+    lockScroll(false);
+  }
+
+  function openQr() {
+    qrModal.classList.add("open");
+    lockScroll(true);
+  }
+
+  function closeQr() {
+    qrModal.classList.remove("open");
+    lockScroll(false);
+  }
+
+  document.getElementById("kddb-play").addEventListener("click", openKddb);
+  document.getElementById("kddb-close").addEventListener("click", closeKddb);
+  document.getElementById("qr-open").addEventListener("click", openQr);
+  document.getElementById("qr-close").addEventListener("click", closeQr);
+  kddbModal.addEventListener("click", function (e) { if (e.target === kddbModal) closeKddb(); });
+  qrModal.addEventListener("click", function (e) { if (e.target === qrModal) closeQr(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closeKddb(); closeQr(); }
+  });
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* Back to top */
+  var toTop = document.getElementById("to-top");
+  function onScroll() {
+    toTop.classList.toggle("show", window.scrollY > 600);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+})();
+</script>
 </body>
 </html>
