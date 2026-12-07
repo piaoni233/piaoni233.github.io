@@ -1,0 +1,287 @@
+# RESIP 5 条订阅合并 · 每条 50G · 共 10 个节点
+# 来源: sub.resip.cc (5 条订阅)
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: silent
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+profile:
+  store-selected: true
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: false
+  force-dns-mapping: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+    HTTP:
+      ports:
+      - 80
+      - 8080
+      - 8443
+geodata-mode: true
+geo-auto-update: false
+geox-url:
+  geoip: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat
+  geosite: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+  mmdb: https://gh-proxy.com/https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - +.pool.ntp.org
+  - time.*.com
+  - ntp.*.com
+  - msftconnecttest.com
+  - msftncsi.com
+  respect-rules: true
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  proxy-server-nameserver:
+  - tls://223.5.5.5:853
+  - tls://120.53.53.53:853
+  nameserver-policy:
+    geosite:cn,private:
+    - tls://223.5.5.5:853
+    - tls://120.53.53.53:853
+skip-proxy:
+- 127.0.0.1
+- ::1
+- localhost
+- 192.168.0.0/16
+- 10.0.0.0/8
+- 172.16.0.0/12
+- 100.64.0.0/10
+proxies:
+- name: 美国 Grande&RCN 66.167.9.91 · 主线
+  type: vless
+  server: p27.vimovox.com
+  port: 443
+  uuid: 4fc2f653-8e95-4b08-9f0d-85948d209f4b
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: kb8K8_BSNVlzA1-GfRpZBXdALauCyw8nW054hXi-gFA
+    short-id: e006ac47
+- name: 美国 Grande&RCN 66.167.9.91 · 备用
+  type: vless
+  server: p27-b.vimovox.com
+  port: 443
+  uuid: d6adbb8b-b990-496d-bc5a-4af08a72ee58
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qX0MqfJXwEQtTCahfSnmwbUNuyib3eN8ZfUAPyHOqHk
+    short-id: f3b7a1c1
+- name: 美国 AT&T 12.12.112.154 · 主线
+  type: vless
+  server: p14.vimovox.com
+  port: 443
+  uuid: 2f188ab0-5728-4f7f-b899-ce219bde8a1c
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: QTPU29ZdZWbeW8PW_baRuJkCudXCeehQPg4eADufJA0
+    short-id: 6b91616f
+- name: 美国 AT&T 12.12.112.154 · 备用
+  type: vless
+  server: p14-b.vimovox.com
+  port: 443
+  uuid: 207b7ab9-4aa8-4560-9678-64498fc55188
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qX0MqfJXwEQtTCahfSnmwbUNuyib3eN8ZfUAPyHOqHk
+    short-id: f3b7a1c1
+- name: 美国 Verizon 204.252.118.1 · 主线
+  type: vless
+  server: p12.vimovox.com
+  port: 443
+  uuid: a9af16c4-4c3d-49e1-9be6-6deecfb38b15
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: cdn.fastly.steamstatic.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: PzWmAuIYo6bANRWaLhv90iFa6QzSWl55ISZMykjwt2s
+    short-id: 4bacd737
+- name: 美国 Verizon 204.252.118.1 · 备用
+  type: vless
+  server: p12-b.vimovox.com
+  port: 443
+  uuid: 5a9539a9-9320-483c-bad8-99aa18306419
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qX0MqfJXwEQtTCahfSnmwbUNuyib3eN8ZfUAPyHOqHk
+    short-id: f3b7a1c1
+- name: 美国 AT&T 12.12.118.106 · 主线
+  type: vless
+  server: p28.vimovox.com
+  port: 443
+  uuid: 40aa1011-c7a3-45e5-8ebc-1fb99852ef4e
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: KxspSBksvIg8QZyMNMQEhAD-oYY41SMdEEQEzTVOoHw
+    short-id: 2d8e64fb
+- name: 美国 AT&T 12.12.118.106 · 备用
+  type: vless
+  server: p28-b.vimovox.com
+  port: 443
+  uuid: 3a6e9183-b4dd-4f3b-a3ec-c0a938104f07
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qX0MqfJXwEQtTCahfSnmwbUNuyib3eN8ZfUAPyHOqHk
+    short-id: f3b7a1c1
+- name: 美国 AT&T 12.12.118.207 · 主线
+  type: vless
+  server: p28.vimovox.com
+  port: 443
+  uuid: db8829ba-6002-4c70-909c-2e7b0f769496
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: KxspSBksvIg8QZyMNMQEhAD-oYY41SMdEEQEzTVOoHw
+    short-id: 2d8e64fb
+- name: 美国 AT&T 12.12.118.207 · 备用
+  type: vless
+  server: p28-b.vimovox.com
+  port: 443
+  uuid: 30330433-4737-4cec-b6ec-9a07791f9a9c
+  network: tcp
+  udp: false
+  tls: true
+  flow: xtls-rprx-vision
+  servername: swdist.apple.com
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: qX0MqfJXwEQtTCahfSnmwbUNuyib3eN8ZfUAPyHOqHk
+    short-id: f3b7a1c1
+proxy-groups:
+- name: Proxy
+  type: select
+  proxies:
+  - 自动切换
+  - 美国 Grande&RCN 66.167.9.91 · 主线
+  - 美国 Grande&RCN 66.167.9.91 · 备用
+  - 美国 AT&T 12.12.112.154 · 主线
+  - 美国 AT&T 12.12.112.154 · 备用
+  - 美国 Verizon 204.252.118.1 · 主线
+  - 美国 Verizon 204.252.118.1 · 备用
+  - 美国 AT&T 12.12.118.106 · 主线
+  - 美国 AT&T 12.12.118.106 · 备用
+  - 美国 AT&T 12.12.118.207 · 主线
+  - 美国 AT&T 12.12.118.207 · 备用
+- name: 自动切换
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 120
+  proxies:
+  - 美国 Grande&RCN 66.167.9.91 · 主线
+  - 美国 Grande&RCN 66.167.9.91 · 备用
+  - 美国 AT&T 12.12.112.154 · 主线
+  - 美国 AT&T 12.12.112.154 · 备用
+  - 美国 Verizon 204.252.118.1 · 主线
+  - 美国 Verizon 204.252.118.1 · 备用
+  - 美国 AT&T 12.12.118.106 · 主线
+  - 美国 AT&T 12.12.118.106 · 备用
+  - 美国 AT&T 12.12.118.207 · 主线
+  - 美国 AT&T 12.12.118.207 · 备用
+rules:
+- GEOSITE,category-ads-all,REJECT
+- AND,((NETWORK,udp),(DST-PORT,443)),REJECT
+- DOMAIN-KEYWORD,stun,REJECT
+- AND,((NETWORK,udp),(DST-PORT,3478)),REJECT
+- IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+- IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+- IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+- IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+- IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+- IP-CIDR6,::1/128,DIRECT,no-resolve
+- IP-CIDR6,fc00::/7,DIRECT,no-resolve
+- IP-CIDR6,fe80::/10,DIRECT,no-resolve
+- DST-PORT,25,DIRECT
+- DST-PORT,465,DIRECT
+- DST-PORT,587,DIRECT
+- DST-PORT,110,DIRECT
+- DST-PORT,143,DIRECT
+- DST-PORT,993,DIRECT
+- DST-PORT,995,DIRECT
+- DOMAIN-SUFFIX,browserleaks.com,Proxy
+- DOMAIN-SUFFIX,ipleak.net,Proxy
+- DOMAIN-SUFFIX,dnsleaktest.com,Proxy
+- DOMAIN-SUFFIX,anthropic.com,Proxy
+- DOMAIN-SUFFIX,claude.ai,Proxy
+- DOMAIN-SUFFIX,claude.com,Proxy
+- DOMAIN-SUFFIX,claudeusercontent.com,Proxy
+- DOMAIN-SUFFIX,statsigapi.net,Proxy
+- IP-CIDR,160.79.104.0/21,Proxy,no-resolve
+- DOMAIN-SUFFIX,openai.com,Proxy
+- DOMAIN-SUFFIX,chatgpt.com,Proxy
+- DOMAIN-SUFFIX,oaistatic.com,Proxy
+- DOMAIN-SUFFIX,oaiusercontent.com,Proxy
+- DOMAIN-SUFFIX,arkoselabs.com,Proxy
+- DOMAIN-KEYWORD,arkose,Proxy
+- DOMAIN,challenges.cloudflare.com,Proxy
+- DOMAIN-SUFFIX,statsig.com,Proxy
+- DOMAIN-SUFFIX,featuregates.org,Proxy
+- DOMAIN-SUFFIX,gemini.google.com,Proxy
+- DOMAIN-SUFFIX,x.ai,Proxy
+- DOMAIN-SUFFIX,grok.com,Proxy
+- DOMAIN-SUFFIX,perplexity.ai,Proxy
+- GEOSITE,cn,DIRECT
+- GEOIP,CN,DIRECT
+- MATCH,Proxy
+tun:
+  enable: false
